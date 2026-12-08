@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background-color: #EEF1F5;
+  font-family: Arial, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.the-form {
+  width: 660px;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.the-form header {
+  padding: 20px 26px;
+  background-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.the-form h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.the-form header p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #CFE9E5;
+}
+
+.the-form form {
+  padding: 24px 26px 26px;
+}
+
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.truong {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #475569;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  color: #334155;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0F766E;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.dong-dong-y {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dong-dong-y input {
+  justify-self: center;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.dong-dong-y label {
+  justify-self: end;
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.hang-nut {
+  display: flex;
+  gap: 12px;
+}
+
+.hang-nut button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hang-nut button[type="submit"] {
+  background-color: #0F766E;
+  color: #FFFFFF;
+}
+
+.hang-nut button[type="submit"]:hover {
+  background-color: #0C615B;
+}
+
+.hang-nut button[type="reset"] {
+  background-color: #E2E8F0;
+  color: #334155;
+}
+
+.hang-nut button[type="reset"]:hover {
+  background-color: #D5DDE7;
+}
