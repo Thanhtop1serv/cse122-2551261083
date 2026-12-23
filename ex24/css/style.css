@@ -1,0 +1,237 @@
+/* =========================================================
+   Bài 24 - Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
+   Tác giả: cse122-2551261083
+   CSS thuần, không dùng Bootstrap, không dùng ảnh ngoài.
+   ========================================================= */
+
+:root {
+  --nen-trang: #f5f7fb;
+  --nen-the: #ffffff;
+  --mau-chu: #0f172a;
+  --mau-chu-phu: #475569;
+  --mau-vien: #e2e8f0;
+  --mau-nhan: #4f46e5;
+  --mau-nhan-sang: #4338ca;
+  --bong-the: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --bong-hot: 0 18px 40px rgba(79, 70, 229, 0.22);
+  --bo-goc: 16px;
+  --thoi-gian: 300ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 36px 16px 48px;
+  background: var(--nen-trang);
+  color: var(--mau-chu);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.trang {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+}
+
+/* ---------- Tiêu đề ---------- */
+.thanh-dau {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.thanh-dau__nhaan {
+  margin: 0 0 6px;
+  color: var(--mau-nhan);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.thanh-dau h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.thanh-dau__mo-ta {
+  margin: 0;
+  color: var(--mau-chu-phu);
+}
+
+/* ---------- Lưới 3 cột ---------- */
+.bang-gia {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Mỗi thẻ là cột Flexbox: danh sách quyền lợi chiếm phần còn lại để
+   nút bấm luôn thẳng hàng ở đáy dù số dòng quyền lợi khác nhau. */
+.phan {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px;
+  border: 2px solid var(--mau-vien);
+  border-radius: var(--bo-goc);
+  background: var(--nen-the);
+  box-shadow: var(--bong-the);
+  transition: transform var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease,
+    border-color var(--thoi-gian) ease;
+}
+
+.phan__nhan {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: var(--mau-nhan);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.phan__ten {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.phan__gia {
+  margin: 12px 0 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--mau-vien);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.phan__don-vi {
+  margin-left: 4px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--mau-chu-phu);
+}
+
+.phan__quyen {
+  flex: 1;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--mau-chu-phu);
+}
+
+.phan__quyen li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.phan__quyen li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--mau-nhan);
+  font-weight: 700;
+}
+
+.nut {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--mau-nhan);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mau-nhan);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--thoi-gian) ease, color var(--thoi-gian) ease;
+}
+
+.nut:hover,
+.nut:focus-visible {
+  background: var(--mau-nhan);
+  color: #ffffff;
+}
+
+.nut:focus-visible {
+  outline: 3px solid var(--mau-nhan-sang);
+  outline-offset: 3px;
+}
+
+/* ---------- Gói giữa (Pro) được làm nổi bật ---------- */
+.phan.hot {
+  border: 2px solid #4f46e5;
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.22);
+}
+
+.phan.hot .phan__nhan {
+  background: var(--mau-nhan);
+  color: #ffffff;
+}
+
+.phan.hot .phan__gia,
+.phan.hot .phan__ten {
+  color: var(--mau-nhan);
+}
+
+.nut--hot {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.nut--hot:hover,
+.nut--hot:focus-visible {
+  background: var(--mau-nhan-sang);
+  border-color: var(--mau-nhan-sang);
+  color: #ffffff;
+}
+
+.lien-he {
+  margin-top: 40px;
+  padding: 16px;
+  border-top: 1px solid var(--mau-vien);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--mau-chu-phu);
+}
+
+/* ---------- Màn hình hẹp (<= 768px): 1 cột, bỏ translateY của gói Pro ---------- */
+@media (max-width: 768px) {
+  .bang-gia {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .phan.hot {
+    transform: none;
+  }
+
+  .phan {
+    padding: 24px 20px;
+  }
+}
+
+/* ---------- Giảm chuyển động theo cài đặt hệ điều hành ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

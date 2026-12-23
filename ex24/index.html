@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 24 - Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table) bằng CSS thuần">
+  <title>Bài 24 - Bảng giá khóa học | Pricing Table</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="trang">
+    <header class="thanh-dau">
+      <p class="thanh-dau__nhaan">Chương 3 — CSS3 Hiện Đại</p>
+      <h1>Bảng giá khóa học</h1>
+      <p class="thanh-dau__mo-ta">Chọn gói phù hợp — chỉ dùng CSS để làm nổi bật gói phổ biến nhất.</p>
+    </header>
+
+    <main class="bang-gia" aria-label="Bảng giá 3 gói dịch vụ">
+      <!-- Gói 1: Starter (Cơ bản) -->
+      <article class="phan" aria-labelledby="tieu-de-starter">
+        <p class="phan__nhan">Cơ bản</p>
+        <h2 class="phan__ten" id="tieu-de-starter">Starter</h2>
+        <p class="phan__gia">0<span class="phan__don-vi">đ</span></p>
+        <ul class="phan__quyen">
+          <li>12 bài HTML/CSS</li>
+          <li>Video hướng dẫn</li>
+          <li>Hỗ trợ qua email</li>
+        </ul>
+        <a class="nut" href="#lien-he">Bắt đầu</a>
+      </article>
+
+      <!-- Gói 2: Pro (Phổ biến nhất - nổi bật ở giữa) -->
+      <article class="phan hot" aria-labelledby="tieu-de-pro">
+        <p class="phan__nhan">Phổ biến nhất</p>
+        <h2 class="phan__ten" id="tieu-de-pro">Pro</h2>
+        <p class="phan__gia">499<span class="phan__don-vi">k/tháng</span></p>
+        <ul class="phan__quyen">
+          <li>30 bài HTML/CSS/JS</li>
+          <li>Bootstrap 6</li>
+          <li>Chấm bài + phản hồi</li>
+          <li>Hỗ trợ 1-1</li>
+        </ul>
+        <a class="nut nut--hot" href="#lien-he">Đăng ký ngay</a>
+      </article>
+
+      <!-- Gói 3: Team (Nâng cao) -->
+      <article class="phan" aria-labelledby="tieu-de-team">
+        <p class="phan__nhan">Nâng cao</p>
+        <h2 class="phan__ten" id="tieu-de-team">Team</h2>
+        <p class="phan__gia">1.2<span class="phan__don-vi">tr/tháng</span></p>
+        <ul class="phan__quyen">
+          <li>Mọi quyền của gói Pro</li>
+          <li>Đăng nhóm</li>
+          <li>Mentor riêng</li>
+        </ul>
+        <a class="nut" href="#lien-he">Liên hệ</a>
+      </article>
+    </main>
+
+    <footer class="lien-he" id="lien-he">
+      <p>Bài 24 — Bảng giá 3 gói dịch vụ với gói Pro ở giữa được làm nổi bật bằng CSS Grid và Flexbox.</p>
+    </footer>
+  </div>
+</body>
+</html>
