@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 22 - Chuyển đổi giao diện Sáng / Tối với CSS Variables và JavaScript">
+  <title>Bài 22 - Chế độ Sáng / Tối với CSS Variables</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Thanh đầu trang: tiêu đề bên trái, nút gạt hình viên thuốc bên phải -->
+  <header class="thanh-dau">
+    <div class="thanh-dau__nhan">
+      <span class="thanh-dau__biet" aria-hidden="true">◐</span>
+      <h1>Chế độ Tối/Sáng</h1>
+      <span class="thanh-dau__ten-bai">Bài 22 — CSS Variables</span>
+    </div>
+    <button type="button"
+            class="cong-gat"
+            id="theme-toggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Chuyển đổi chế độ Tối/Sáng">
+      <span class="cong-gat__nut" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main class="noi-dung">
+    <section class="the the--chinh" aria-labelledby="tieu-de-chinh">
+      <p class="nhaan" id="tieu-de-chinh">Giao diện mục tiêu</p>
+      <h2>Bài 22 — Chế độ Sáng / Tối dùng biến CSS và nút gạt chuyển đổi</h2>
+      <p class="mo-ta">
+        Toàn bộ màu sắc được khai báo bằng <strong>CSS Custom Properties</strong> trong
+        <code>:root</code> (chế độ Sáng) và ghi đè trong <code>body.toi</code> (chế độ Tối).
+        Nút gạt <code>.cong-gat</code> chỉ cần bật/tắt lớp <code>toi</code> trên
+        <code>body</code> bằng JavaScript; hiệu ứng <code>transition</code> giúp chuyển màu mượt mà.
+      </p>
+      <div class="hang-nut">
+        <button type="button" class="nut nut--chinh" id="btn-che-do">Đổi chế độ ngay</button>
+        <a class="nut nut--phu" href="#bang-mau">Xem bảng màu</a>
+      </div>
+    </section>
+
+    <section class="luoi-the" aria-label="Minh họa các thành phần giao diện">
+      <article class="the">
+        <p class="nhaan">Chế độ Sáng — CSS (CSS Variables)</p>
+        <h3>Toàn màu <code>:root</code></h3>
+        <p>Khi chưa có lớp <code>toi</code>, giao diện dùng bảng màu sáng khai báo trong <code>:root</code>.</p>
+      </article>
+      <article class="the">
+        <p class="nhaan">Chế độ Tối — <code>CSS .toi</code></p>
+        <h3>Ghi đè biến màu</h3>
+        <p>Khi <code>body</code> có lớp <code>toi</code>, các biến <code>--nen</code>, <code>--chu</code>, <code>--the</code>, <code>--vien</code>, <code>--nhan</code> được ghi đè tự động.</p>
+      </article>
+      <article class="the">
+        <p class="nhaan">JavaScript</p>
+        <h3>Chuyển đổi bằng JS</h3>
+        <p>Nút gạt cập nhật lớp <code>toi</code>, <code>aria-checked</code> và thông báo trạng thái cho trình đọc màn hình.</p>
+      </article>
+      <article class="the">
+        <p class="nhaan">Hiệu ứng</p>
+        <h3>Chuyển màu <code>transition</code></h3>
+        <p>Màu nền, màu chữ, viền và chấm tròn trên nút gạt chuyển động mượt; tắt khi hệ thống yêu cầu giảm chuyển động.</p>
+      </article>
+    </section>
+
+    <section class="the" id="bang-mau" aria-labelledby="tieu-de-bang-mau">
+      <h2 id="tieu-de-bang-mau">Bảng biến màu hiện hành</h2>
+      <ul class="danh-sach-mau">
+        <li><span class="o-mau" style="background: var(--nen)"></span><code>--nen</code> — màu nền trang</li>
+        <li><span class="o-mau" style="background: var(--chu)"></span><code>--chu</code> — màu chữ chính</li>
+        <li><span class="o-mau" style="background: var(--the)"></span><code>--the</code> — màu nền thẻ</li>
+        <li><span class="o-mau" style="background: var(--vien)"></span><code>--vien</code> — màu viền</li>
+        <li><span class="o-mau" style="background: var(--nhan)"></span><code>--nhan</code> — màu nhấn</li>
+      </ul>
+      <label class="truong-nhap" for="txt-thu">
+        Ô nhập thử đổi màu theo chế độ
+        <input id="txt-thu" type="text" placeholder="Gõ vào đây để xem viền và nền...">
+      </label>
+    </section>
+
+    <p class="trang-thai" id="theme-status" role="status" aria-live="polite">Chế độ hiện tại: Sáng</p>
+  </main>
+</body>
+</html>

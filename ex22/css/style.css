@@ -1,0 +1,335 @@
+/* =========================================================
+   Bài 22 - Chuyển đổi giao diện Sáng / Tối với CSS Variables
+   Tác giả: cse122-2551261083
+   Không dùng ảnh ngoài: toàn bộ giao diện là CSS thuần.
+   ========================================================= */
+
+/* Chế độ Sáng (mặc định) */
+:root {
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+
+  --chu-phu: #475569;
+  --nen-nut-gat: #cbd5e1;
+  --bong: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --thoi-gian: 350ms;
+  --bo-goc: 12px;
+}
+
+/* Chế độ Tối: ghi đè đúng 5 biến màu theo yêu cầu */
+body.toi {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+
+  --chu-phu: #94a3b8;
+  --nen-nut-gat: #475569;
+  --bong: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--nen);
+  color: var(--chu);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  transition: background-color var(--thoi-gian) ease, color var(--thoi-gian) ease;
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  font-size: 0.9em;
+  transition: background-color var(--thoi-gian) ease, border-color var(--thoi-gian) ease;
+}
+
+/* ---------- Thanh đầu trang + nút gạt 64px x 32px ---------- */
+.thanh-dau {
+  width: min(1000px, 100%);
+  margin-top: 24px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-goc);
+  background: var(--the);
+  box-shadow: var(--bong);
+  transition: background-color var(--thoi-gian) ease,
+    border-color var(--thoi-gian) ease,
+    box-shadow var(--thoi-gian) ease;
+}
+
+.thanh-dau__nhan {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.thanh-dau__biet {
+  font-size: 1.5rem;
+  color: var(--nhan);
+  line-height: 1;
+}
+
+.thanh-dau h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.thanh-dau__ten-bai {
+  padding: 3px 10px;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  color: var(--chu-phu);
+  font-size: 0.82rem;
+  transition: color var(--thoi-gian) ease, border-color var(--thoi-gian) ease;
+}
+
+.cong-gat {
+  flex: 0 0 auto;
+  position: relative;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  background: var(--nen-nut-gat);
+  cursor: pointer;
+  transition: background-color var(--thoi-gian) ease, border-color var(--thoi-gian) ease;
+}
+
+.cong-gat__nut {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform var(--thoi-gian) ease;
+}
+
+body.toi .cong-gat {
+  background: var(--nhan);
+  border-color: var(--nhan);
+}
+
+body.toi .cong-gat__nut {
+  transform: translateX(32px);
+}
+
+.cong-gat:focus-visible,
+.nut:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--nhan);
+  outline-offset: 3px;
+}
+
+/* ---------- Nội dung chính ---------- */
+.noi-dung {
+  width: min(1000px, 100%);
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.the {
+  padding: 22px 24px;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-goc);
+  background: var(--the);
+  box-shadow: var(--bong);
+  transition: background-color var(--thoi-gian) ease,
+    border-color var(--thoi-gian) ease,
+    box-shadow var(--thoi-gian) ease;
+}
+
+.the--chinh h2 {
+  margin: 4px 0 10px;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  line-height: 1.3;
+}
+
+.nhaan {
+  margin: 0;
+  color: var(--nhan);
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  transition: color var(--thoi-gian) ease;
+}
+
+.mo-ta {
+  margin: 0 0 18px;
+  color: var(--chu-phu);
+  transition: color var(--thoi-gian) ease;
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nut {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--thoi-gian) ease,
+    color var(--thoi-gian) ease,
+    border-color var(--thoi-gian) ease;
+}
+
+.nut--chinh {
+  background: var(--nhan);
+  border-color: var(--nhan);
+  color: #ffffff;
+}
+
+.nut--phu {
+  background: var(--nen);
+  color: var(--chu);
+}
+
+.luoi-the {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.luoi-the .the {
+  box-shadow: none;
+}
+
+.luoi-the h3 {
+  margin: 6px 0 8px;
+  font-size: 1.05rem;
+}
+
+.luoi-the p:last-child {
+  margin-bottom: 0;
+  color: var(--chu-phu);
+  font-size: 0.92rem;
+  transition: color var(--thoi-gian) ease;
+}
+
+.the h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.danh-sach-mau {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.danh-sach-mau li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.o-mau {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--vien);
+  border-radius: 5px;
+  transition: background-color var(--thoi-gian) ease, border-color var(--thoi-gian) ease;
+}
+
+.truong-nhap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--chu-phu);
+}
+
+.truong-nhap input {
+  padding: 10px 12px;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  background: var(--nen);
+  color: var(--chu);
+  font: inherit;
+  transition: background-color var(--thoi-gian) ease,
+    color var(--thoi-gian) ease,
+    border-color var(--thoi-gian) ease;
+}
+
+.trang-thai {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--chu-phu);
+  transition: color var(--thoi-gian) ease;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  body {
+    padding: 0 10px 28px;
+  }
+
+  .thanh-dau {
+    margin-top: 12px;
+    padding: 14px;
+  }
+
+  .thanh-dau h1 {
+    font-size: 1.05rem;
+  }
+
+  .the {
+    padding: 16px;
+  }
+
+  .hang-nut {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- Giảm chuyển động theo cài đặt hệ điều hành ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
