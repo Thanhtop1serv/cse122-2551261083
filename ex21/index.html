@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 21 - Bố cục công thông tin 4 vùng xây dựng bằng CSS Grid Areas">
+  <title>Bài 21 - Bố cục công thông tin 4 vùng với CSS Grid Areas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <!-- Vùng 1: Banner (grid-area: banner) - kéo dài suốt 3 cột -->
+    <header class="banner" id="banner">
+      <img class="banner__logo" src="images/LogoTT.gif" width="120" height="60" alt="Logo TT - Lập trình Web">
+      <div class="banner__text">
+        <p class="banner__eyebrow">Hệ thống bài tập</p>
+        <h1>Hệ thống bài tập Lập trình Web</h1>
+        <p class="banner__subtitle">Bài 21 — Bố cục công thông tin 4 vùng xây dựng bằng CSS Grid Areas</p>
+      </div>
+    </header>
+
+    <!-- Vùng 2: Menu dọc (grid-area: menu) - rộng 200px -->
+    <nav class="menu" id="menu" aria-label="Menu dọc">
+      <h2 class="menu__title">Danh mục học tập</h2>
+      <ul class="menu__list">
+        <li><a href="#content">Ngôn ngữ HTML</a></li>
+        <li><a href="#content">Ngôn ngữ JavaScript</a></li>
+        <li><a href="#content">Các đối tượng trong JavaScript</a></li>
+        <li><a href="#content">CSS và bố cục hiện đại</a></li>
+      </ul>
+    </nav>
+
+    <!-- Vùng 3: Nội dung chính (grid-area: content) -->
+    <main class="content" id="content" tabindex="-1">
+      <article class="bai-viet">
+        <h2>Bài tập HTML bản 2</h2>
+        <p>Chào các bạn Ấn với HTML! Bài tập này yêu cầu tìm hiểu trong CSS các kỹ thuật bố cục hiện đại, đặc biệt là <strong>CSS Grid Areas</strong> để thay thế hoàn toàn thẻ <code>&lt;frameset&gt;</code> của các bản trước.</p>
+        <ul>
+          <li>Khai báo bản đồ vùng bằng <code>grid-template-areas</code>.</li>
+          <li>Tổ chức giao diện thành 4 vùng rõ rệt: Banner, Menu, Nội dung và Quảng cáo.</li>
+          <li>Gộp về 1 cột trên thiết bị di động bằng quy tắc <code>@media</code>.</li>
+        </ul>
+      </article>
+
+      <!-- Khung ảnh & hiệu ứng: áp dụng đầy đủ các yêu cầu chất lượng từ phần góp ý -->
+      <section class="khung-anh" aria-labelledby="khung-anh-tieu-de">
+        <h3 id="khung-anh-tieu-de">Thử nghiệm hiệu ứng ảnh</h3>
+        <figure class="khung-anh__hinh">
+          <img id="effect-image"
+               src="images/anh-mau.jpg"
+               width="640"
+               height="480"
+               data-effect="none"
+               alt="Ảnh minh họa dùng để thử các hiệu ứng filter và transform">
+          <figcaption id="effect-caption">Ảnh minh họa — Bản gốc</figcaption>
+        </figure>
+        <div class="thanh-nut" role="group" aria-label="Chọn hiệu ứng ảnh">
+          <button type="button" data-effect="none" aria-pressed="true">Bản gốc</button>
+          <button type="button" data-effect="grayscale" aria-pressed="false">Đen trắng</button>
+          <button type="button" data-effect="blur" aria-pressed="false">Làm mờ</button>
+          <button type="button" data-effect="zoom" aria-pressed="false">Phóng to</button>
+        </div>
+        <p class="trang-thai" id="effect-status" role="status" aria-live="polite">Hiệu ứng hiện tại: Bản gốc</p>
+      </section>
+    </main>
+
+    <!-- Vùng 4: Quảng cáo (grid-area: ads) -->
+    <aside class="ads" id="ads" aria-label="Khu vực quảng cáo">
+      <h2 class="ads__title">Quảng cáo</h2>
+      <img src="images/Qcao01.gif" width="180" height="180" alt="Banner quảng cáo 1">
+      <img src="images/Qcao02.gif" width="180" height="180" alt="Banner quảng cáo 2">
+    </aside>
+  </div>
+</body>
+</html>
