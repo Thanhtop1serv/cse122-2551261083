@@ -1,0 +1,132 @@
+/* =========================================================
+   Bài 29 - Bảng dữ liệu sinh viên & Phân trang (Bootstrap 6)
+   Tác giả: cse122-2551261083
+   Bootstrap 6 lo bố cục; tệp này chứa toàn bộ CSS tuỳ biến.
+   ========================================================= */
+
+:root {
+  --nen-trang: #eef2f7;
+  --nen-the: #ffffff;
+  --mau-tieu-de: #0b3d6b;
+  --mau-chu: #162432;
+  --mau-vien: #d8e0ea;
+  --button-background: #2b343a;
+  --active-color: #0d6efd;
+  --frame-background: #1c2226;
+  --thoi-gian: 250ms;
+}
+
+body.bg-1 {
+  min-height: 100vh;
+  background-color: var(--nen-trang);
+  color: var(--mau-chu);
+}
+
+.container {
+  max-width: 960px;
+}
+
+.card.shadow-sm {
+  background-color: var(--nen-the);
+  border: 1px solid var(--mau-vien);
+  border-radius: 12px;
+}
+
+/* Tiêu đề bảng */
+.card-body h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--mau-tieu-de);
+}
+
+/* Đầu bảng tối (thay cho .table-dark đã bị bỏ trong Bootstrap 6) */
+#bangSV thead[data-bs-theme="dark"] th {
+  background-color: var(--button-background);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  border-color: var(--frame-background);
+}
+
+#bangSV tbody th,
+#bangSV tbody td {
+  padding-block: 0.75rem;
+  white-space: nowrap;
+}
+
+#bangSV tbody th {
+  font-weight: 600;
+  color: var(--mau-tieu-de);
+}
+
+/* Chuyển động mượt cho liên kết phân trang */
+.page-link {
+  transition: color var(--thoi-gian) ease, opacity var(--thoi-gian) ease,
+              transform var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease;
+}
+
+.page-link:hover:not(.disabled) {
+  transform: translateY(-1px);
+}
+
+/* Màu trang hiện tại dùng biến thiết kế */
+.pagination {
+  --bs-pagination-active-bg: var(--active-color);
+  --bs-pagination-active-border-color: var(--active-color);
+  --bs-pagination-active-color: #ffffff;
+}
+
+/* Khung ảnh chuẩn dùng chung */
+.khung-anh {
+  background-color: var(--frame-background);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid var(--active-color);
+  outline-offset: 2px;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 768px) {
+  body.bg-1 {
+    padding-block: 1rem;
+  }
+
+  .card-body.p-7 {
+    padding: 1.25rem;
+  }
+
+  .card-body h1 {
+    font-size: 1.3rem;
+  }
+
+  #bangSV tbody th,
+  #bangSV tbody td {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .d-flex.justify-content-between {
+    gap: 0.75rem;
+  }
+}
+
+/* Tắt chuyển động theo cài đặt hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .page-link:hover:not(.disabled) {
+    transform: none;
+  }
+}
