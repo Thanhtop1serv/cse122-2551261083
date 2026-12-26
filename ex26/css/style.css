@@ -1,0 +1,128 @@
+/* =========================================================
+   Bài 26 - Form đăng ký CLB Lập trình Web với Bootstrap 6
+   Tác giả: cse122-2551261083
+   Bootstrap 6 lo bố cục và thành phần; tệp này tuỳ biến giao diện.
+   ========================================================= */
+
+:root {
+  --nen-trang: #f1f3f6;
+  --mau-the: #ffffff;
+  --mau-chu: #0f172a;
+  --button-background: #2b343a;
+  --active-color: #0d6efd;
+  --frame-background: #1c2226;
+  --thoi-gian: 250ms;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--nen-trang);
+  color: var(--mau-chu);
+}
+
+/* Thẻ form căn giữa trang, tối đa 720px */
+.club-card {
+  max-width: 720px;
+  margin-inline: auto;
+  overflow: hidden;
+  background-color: var(--mau-the);
+}
+
+/* Tiêu đề xanh lá bo tròn theo thẻ */
+.club-card .card-header {
+  border-radius: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Nhãn đậm vừa, nằm trên điều khiển với khoảng cách 0.5rem */
+.form-label {
+  font-weight: 600;
+  color: var(--mau-chu);
+}
+
+/* Ô nhập rộng 100%, bo góc, có vòng sáng khi focus */
+.form-control {
+  width: 100%;
+  border-radius: 0.5rem;
+  transition: border-color var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease;
+}
+
+.form-control:focus {
+  border-color: var(--active-color);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+}
+
+/* Radio / checkbox nằm thẳng hàng với nhãn trong .form-field */
+.form-field > .radio,
+.form-field > .check {
+  margin-top: 0.15rem;
+}
+
+/* Các nút có hiệu ứng chuyển động nhẹ */
+.btn-solid,
+.btn-outline {
+  transition: transform var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease,
+              background-color var(--thoi-gian) ease;
+}
+
+.btn-solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+}
+
+/* Hộp thông báo thành công: nền xanh nhạt, chữ xanh đậm */
+.alert.theme-success {
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+:where(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid var(--active-color);
+  outline-offset: 2px;
+}
+
+/* Khung ảnh chuẩn dùng chung (không dùng ảnh ngoài trong bài này) */
+.khung-anh {
+  background-color: var(--frame-background);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Thu nhỏ khoảng cách và xếp chồng nút trên màn hình nhỏ */
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .club-card .card-body {
+    padding: 1.25rem;
+  }
+
+  .col-12.text-end {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+  }
+
+  .col-12.text-end .btn-solid {
+    width: 100%;
+    margin-inline-end: 0 !important;
+  }
+}
+
+/* Tắt chuyển động khi hệ điều hành yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn-solid:hover {
+    transform: none;
+  }
+}
