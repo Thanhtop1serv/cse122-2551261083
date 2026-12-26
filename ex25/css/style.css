@@ -1,0 +1,76 @@
+/* =========================================================
+   Bài 25 - Trang du lịch với Navbar & Grid (Bootstrap 6)
+   Tác giả: cse122-2551261083
+   Chỉ bổ sung CSS tùy biến; bố cục chính dùng Bootstrap 6.
+   ========================================================= */
+
+:root {
+  --nen-trang: #f1f3f6;
+  --mau-the: #ffffff;
+  --mau-chu: #0f172a;
+  --mau-chu-phu: #495567;
+  --thoi-gian: 250ms;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--nen-trang);
+  color: var(--mau-chu);
+}
+
+/* Ba ảnh luôn cao bằng nhau để các thẻ đồng đều */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Thẻ cao bằng nhau, nút "Xem thêm" thẳng hàng ở đáy */
+.card {
+  overflow: hidden;
+  transition: transform var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-text {
+  flex: 1;
+  margin-bottom: 0.5rem;
+  color: var(--mau-chu-phu);
+}
+
+/* Điểm nhấn cho thương hiệu và tiêu đề Hero */
+.navbar-brand.fw-bold {
+  letter-spacing: 0.02em;
+}
+
+.bg-white.rounded-5 h1 {
+  color: var(--mau-chu);
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+/* Giảm chuyển động theo cài đặt hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
