@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài 27 - Trang sản phẩm du lịch với Card, Dialog &amp; Accordion (Bootstrap 6)">
+  <title>Bài 27 - Danh lam thắng cảnh | Bootstrap 6</title>
+
+  <!-- Bootstrap 6 (6.0.0-alpha.2) qua CDN, JS dạng module -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" type="module"></script>
+</head>
+<body class="bg-1">
+  <main class="container py-7">
+    <h2 class="text-center fg-danger fw-bold mb-7">Danh lam thắng cảnh</h2>
+
+    <!-- 1. Lưới 3 thẻ điểm đến: 1 cột mobile, 2 cột từ sm (576px), 3 cột từ lg (1024px) -->
+    <section class="row g-7" aria-label="Danh sách danh lam thắng cảnh">
+      <div class="sm:col-6 lg:col-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="images/2-son-doong.jpg" width="640" height="360"
+               alt="Vách đá và thung lũng rừng nguyên sinh của Hang Sơn Đoòng tại Quảng Bình">
+          <div class="card-body">
+            <h5 class="card-title">Hang Sơn Đoòng</h5>
+            <p class="card-text fg-3">Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.</p>
+            <button type="button" class="btn-solid theme-danger mt-auto w-100"
+                    data-bs-toggle="dialog" data-bs-target="#md"
+                    data-title="Hang Sơn Đoòng"
+                    data-info="Hang động tự nhiên lớn nhất thế giới tại Quảng Bình. Lịch trình: đi thuyền trên sông Son, trekking qua rừng nguyên sinh và khám phá hang Sơn Đoòng trong 2 ngày 1 đêm. Giá vé: từ 3.000.000đ/người.">
+              Chi tiết
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="sm:col-6 lg:col-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="images/5-nekong.jpg" width="640" height="360"
+               alt="Chợ nổi và miệt vườn trái cây trên sông nước miền Tây Nam Bộ">
+          <div class="card-body">
+            <h5 class="card-title">Đồng bằng sông Cửu Long</h5>
+            <p class="card-text fg-3">Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.</p>
+            <button type="button" class="btn-solid theme-danger mt-auto w-100"
+                    data-bs-toggle="dialog" data-bs-target="#md"
+                    data-title="Đồng bằng sông Cửu Long"
+                    data-info="Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây. Lịch trình: chợ nổi Cái Răng, miệt vườn Bến Tre và đò dọc Cần Thơ trong 1 ngày. Giá vé: từ 650.000đ/người.">
+              Chi tiết
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="sm:col-6 lg:col-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="images/6-phong-nha.jpg" width="640" height="360"
+               alt="Dòng sông Son xanh biếc chảy qua quần thể hang động Phong Nha">
+          <div class="card-body">
+            <h5 class="card-title">Động Phong Nha</h5>
+            <p class="card-text fg-3">Hệ thống hang động kỳ vĩ bên dòng sông Son xanh biếc.</p>
+            <button type="button" class="btn-solid theme-danger mt-auto w-100"
+                    data-bs-toggle="dialog" data-bs-target="#md"
+                    data-title="Động Phong Nha"
+                    data-info="Hệ thống hang động kỳ vĩ bên dòng sông Son xanh biếc. Lịch trình: đi thuyền trên sông Son, tham quan động Phong Nha và động Thiên Đường trong 1 ngày. Giá vé: từ 550.000đ/người.">
+              Chi tiết
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Accordion dùng <details name="ac">, mở một mục thì mục kia tự đóng, không cần JS -->
+    <div class="accordion theme-primary mt-7 shadow-sm" id="ac">
+      <details class="accordion-item" name="ac" open>
+        <summary class="accordion-header">
+          Kinh nghiệm du lịch
+          <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+               fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2 5 6 6 6-6"/>
+          </svg>
+        </summary>
+        <div class="accordion-body">
+          Nên đặt vé trước 2 tuần và chuẩn bị trang phục phù hợp theo mùa.
+        </div>
+      </details>
+
+      <details class="accordion-item" name="ac">
+        <summary class="accordion-header">
+          Chi phí dự kiến
+          <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+               fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2 5 6 6 6-6"/>
+          </svg>
+        </summary>
+        <div class="accordion-body">
+          Chi phí trung bình từ 2.500.000đ đến 5.500.000đ/người.
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <!-- 3. Hộp thoại chi tiết: Dialog gốc của Bootstrap 6 dựa trên <dialog> -->
+  <dialog class="dialog" id="md" aria-labelledby="mdTitle">
+    <div class="dialog-header">
+      <h5 class="dialog-title" id="mdTitle">Chi tiết điểm đến</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Đóng hộp thoại"></button>
+    </div>
+    <div class="dialog-body" id="mdBody" aria-live="polite"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Đóng</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Cập nhật tiêu đề và nội dung hộp thoại theo nút "Chi tiết" vừa bấm
+    const md = document.getElementById('md');
+    const mdTitle = document.getElementById('mdTitle');
+    const mdBody = document.getElementById('mdBody');
+
+    md.addEventListener('show.bs.dialog', (event) => {
+      const trigger = event.relatedTarget; // nút "Chi tiết" đã kích hoạt dialog
+      if (!trigger) {
+        return;
+      }
+      mdTitle.textContent = trigger.getAttribute('data-title') || 'Chi tiết điểm đến';
+      mdBody.textContent = trigger.getAttribute('data-info') || '';
+    });
+  </script>
+</body>
+</html>
