@@ -1,0 +1,120 @@
+/* =========================================================
+   Bài 28 - Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+   Tác giả: cse122-2551261083
+   Bootstrap 6 lo bố cục; tệp này chứa toàn bộ CSS tuỳ biến.
+   ========================================================= */
+
+:root {
+  --nen-trang: #eef2f7;
+  --mau-tieu-de: #0b3d6b;
+  --mau-chu: #162432;
+  --button-background: #2b343a;
+  --active-color: #0d6efd;
+  --frame-background: #1c2226;
+  --thoi-gian: 250ms;
+}
+
+body.bg-1 {
+  background-color: var(--nen-trang);
+  color: var(--mau-chu);
+}
+
+/* Giới hạn chiều rộng nội dung theo yêu cầu */
+.container {
+  max-width: 900px;
+}
+
+/* Tiêu đề căn giữa, chữ xanh đậm */
+h1.text-center {
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: var(--mau-tieu-de);
+}
+
+/* Ảnh mỗi slide cao 360px, cắt gọn không méo */
+#trinh .carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* Hộp chữ thích tự dựng (Bootstrap 6 đã bỏ .carousel-caption) */
+#trinh .carousel-item > div.position-absolute {
+  width: min(88%, 480px);
+}
+
+#trinh .carousel-item h5 {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+/* Chuyển động mượt cho điều khiển, tab và nội dung */
+.btn-icon,
+.nav-link,
+.tab-pane {
+  transition: transform var(--thoi-gian) ease, opacity var(--thoi-gian) ease,
+              background-color var(--thoi-gian) ease, box-shadow var(--thoi-gian) ease;
+}
+
+.btn-icon:hover {
+  transform: scale(1.08);
+}
+
+.tab-content {
+  line-height: 1.7;
+}
+
+/* Khung ảnh chuẩn dùng chung */
+.khung-anh {
+  background-color: var(--frame-background);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+:where(button, a):focus-visible {
+  outline: 3px solid var(--active-color);
+  outline-offset: 2px;
+}
+
+/* Responsive bổ sung cho màn hình nhỏ */
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  h1.text-center {
+    font-size: 1.85rem;
+  }
+
+  #trinh .carousel-item img {
+    height: 280px;
+  }
+
+  #trinh .carousel-item > div.position-absolute {
+    width: 90%;
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .nav.nav-pills {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+}
+
+/* Tắt chuyển động theo cài đặt hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn-icon:hover {
+    transform: none;
+  }
+}
